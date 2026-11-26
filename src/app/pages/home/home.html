@@ -1,0 +1,80 @@
+<main class="home-content" id="conferences">
+  <section class="conference-section" aria-labelledby="conference-heading">
+    <div class="page-intro">
+      <div>
+        <p class="eyebrow">Rencontres & idées</p>
+        <h1 id="conference-heading">{{ title }}</h1>
+        <p class="intro-copy">Découvrez les prochaines rencontres et les équipes qui les organisent.</p>
+      </div>
+      <label class="search-field">
+        <span>Rechercher une conférence</span>
+        <input
+          type="search"
+          name="title"
+          class="form-control"
+          placeholder="Ex. Angular"
+          [(ngModel)]="searchTitle"
+        />
+      </label>
+    </div>
+
+    <div class="conference-table-wrap">
+      <table class="table conference-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Conférence</th>
+            <th scope="col">Date</th>
+            <th scope="col">Adresse</th>
+            <th scope="col">Places disponibles</th>
+            <th scope="col">Participation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!--boucle For-->
+          @for (conference of listConferences; track conference.id) {
+            @if (conference.title.toLowerCase().includes(searchTitle.trim().toLowerCase())) {
+              <tr class="conference-row">
+                <td class="conference-id">{{ conference.id }}</td>
+                <td class="conference-title">{{ conference.title | uppercase }}</td>
+                <td>{{ conference.date }}</td>
+                <td>{{ conference.address }}</td>
+                <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
+                <td>
+                  <!--2-Property Binding: [Property]="variable"-->
+                  <!--3-Event Binding: (event)=action()-->
+                  <button
+                    class="btn btn-sm btn-success participate-button"
+                    [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
+                    (click)="participate(conference)"
+                  >
+                    Participer
+                  </button>
+                  <span class="full-label" [hidden]="conference.nbr_Max - conference.nbr_Participation > 0">
+                    Complet
+                  </span>
+                </td>
+              </tr>
+              <tr class="organizer-row">
+                <td colspan="6">
+                  <div class="organizer-summary">
+                    <span class="summary-label">Organisée par :</span>
+                    <div class="organizer-names">
+                      @for (organizer of conference.organizers; track organizer.id) {
+                        <span class="organizer-name">{{ organizer.name }}</span>
+                      } @empty {
+                        <span class="no-organizer">Aucun organisateur</span>
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <app-organizer-list></app-organizer-list>
+</main>

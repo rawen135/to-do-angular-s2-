@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration de portrait">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffe7dc"/><stop offset="1" stop-color="#f6d9e3"/></linearGradient><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#c36b71"/><stop offset="1" stop-color="#98485e"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#bg)"/><circle cx="510" cy="96" r="68" fill="#fff" opacity=".32"/><circle cx="108" cy="314" r="76" fill="#fff" opacity=".25"/>
+  <path d="M153 400c12-84 78-126 167-126s155 42 167 126" fill="url(#shirt)"/><path d="M275 280h90l28 34-73 64-73-64z" fill="#f5d6c4"/><path d="M250 151c0-75 38-111 90-111s90 36 90 111v42c0 70-39 115-90 115s-90-45-90-115z" fill="#d69a79"/>
+  <path d="M248 180c-24-80-4-157 68-170 80-15 132 49 112 161l-22-2c-1-44-11-77-26-99-26 35-78 52-132 43-1 25 3 47 0 67z" fill="#382532"/><path d="M272 186c12-7 24-7 36 0m46 0c12-7 24-7 36 0" fill="none" stroke="#49312c" stroke-width="6" stroke-linecap="round"/><ellipse cx="290" cy="203" rx="5" ry="7" fill="#29212a"/><ellipse cx="374" cy="203" rx="5" ry="7" fill="#29212a"/><path d="M307 240c17 14 34 14 51 0" fill="none" stroke="#a65f56" stroke-width="6" stroke-linecap="round"/><path d="M273 330l47 40 47-40" fill="none" stroke="#f4d9dd" stroke-width="5"/>
+</svg>

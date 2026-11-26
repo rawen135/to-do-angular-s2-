@@ -1,0 +1,34 @@
+<section class="organizer-section" id="organisateurs" aria-labelledby="organizer-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">La communauté</p>
+      <h2 id="organizer-heading">Nos organisateurs <span>({{ organizers.length }})</span></h2>
+      <p class="section-description">Les personnes qui imaginent et font vivre nos conférences.</p>
+    </div>
+  </div>
+
+  <ul class="organizer-grid">
+    @for (organizer of organizers; track organizer.id) {
+      <li>
+        <article class="organizer-card">
+          <img
+            class="organizer-picture"
+            [src]="organizer.picture"
+            [alt]="'Portrait de ' + organizer.name"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="organizer-details">
+            <h3>{{ organizer.name }}</h3>
+            <a class="organizer-email" [href]="'mailto:' + organizer.email">
+              {{ organizer.email }}
+            </a>
+            <p class="organizer-university">{{ organizer.university }}</p>
+          </div>
+        </article>
+      </li>
+    } @empty {
+      <li class="empty-organizers">Aucun organisateur à afficher pour le moment.</li>
+    }
+  </ul>
+</section>
