@@ -1,11 +1,14 @@
-<ol>
-  <li routerLink="/home">home</li>
-  <a href="/home">
-    <li>
-      home
-    </li>
-  </a>
-  <li><a routerLink="/list">Liste des conférences</a></li>
-
-
-</ol>
+<header class="site-header">
+  <nav class="nav-inner" aria-label="Navigation principale">
+    <a class="brand" routerLink="/home" aria-label="Conférences ESPRIT, accueil">
+      <span class="brand-mark">C</span>
+      <span class="brand-name">conflu<span>.</span><small>ESPRIT CONFERENCES</small></span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+      <a routerLink="/list" routerLinkActive="active">Conférences</a>
+      <a routerLink="/home" fragment="organisateurs">Organisateurs</a>
+    </div>
+    <a class="nav-cta" routerLink="/list">Voir le programme <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>

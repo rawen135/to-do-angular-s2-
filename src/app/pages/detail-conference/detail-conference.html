@@ -1,1 +1,84 @@
-<p>detail-conference works!</p>
+<main class="detail-page">
+  @if (conference; as event) {
+    <a class="back-link" routerLink="/list">← Toutes les conférences</a>
+
+    <section class="detail-hero">
+      <div class="hero-copy">
+        <div class="hero-labels">
+          <span class="format-label">{{ event.format }}</span>
+          <span class="id-label">Conférence n° {{ event.id }}</span>
+        </div>
+        <h1>{{ event.title }}</h1>
+        <p>{{ event.description }}</p>
+        <div class="hero-meta">
+          <span>◷ &nbsp;{{ event.date }} · {{ event.time }}</span>
+          <span>⌖ &nbsp;{{ event.address }}</span>
+        </div>
+      </div>
+      <aside class="availability-panel" aria-label="Disponibilité des places">
+        <span class="panel-caption">PARTICIPATION</span>
+        <strong class="places-number">{{ placesRestantes(event) }}</strong>
+        <span class="places-caption">places encore disponibles</span>
+        <div class="progress-track" role="progressbar" [attr.aria-valuenow]="tauxRemplissage(event)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="tauxRemplissage(event) + '% des places réservées'">
+          <span [style.width.%]="tauxRemplissage(event)"></span>
+        </div>
+        <span class="registration-count">{{ event.nbr_Participation }} inscrits sur {{ event.nbr_Max }}</span>
+      </aside>
+    </section>
+
+    <div class="detail-columns">
+      <div class="main-column">
+        <section class="detail-section">
+          <span class="section-kicker">AU PROGRAMME</span>
+          <h2>Une journée pour apprendre et échanger</h2>
+          <div class="program-list">
+            @for (item of event.program; track item.time) {
+              <article class="program-item">
+                <time>{{ item.time }}</time>
+                <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+              </article>
+            }
+          </div>
+        </section>
+
+        <section class="detail-section topics-section">
+          <span class="section-kicker">THÈMES ABORDÉS</span>
+          <h2>Ce que vous allez découvrir</h2>
+          <ul class="topic-list">
+            @for (topic of event.topics; track topic) { <li>{{ topic }}</li> }
+          </ul>
+        </section>
+      </div>
+
+      <aside class="info-card">
+        <span class="section-kicker">INFORMATIONS PRATIQUES</span>
+        <h2>Préparez votre venue</h2>
+        <dl>
+          <div><dt>Date</dt><dd>{{ event.date }}</dd></div>
+          <div><dt>Horaires</dt><dd>{{ event.time }}</dd></div>
+          <div><dt>Lieu</dt><dd>{{ event.address }}</dd></div>
+          <div><dt>Format</dt><dd>{{ event.format }}</dd></div>
+          <div><dt>Langue</dt><dd>{{ event.language }}</dd></div>
+          <div><dt>Public</dt><dd>{{ event.audience }}</dd></div>
+          @if (event.organizers.length > 0) {
+            <div><dt>Organisateurs</dt><dd class="organizer-names">
+              @for (organizer of event.organizers; track organizer.id) { <span>{{ organizer.name }}</span> }
+            </dd></div>
+          }
+        </dl>
+        @if (placesRestantes(event) === 0) {
+          <p class="full-notice">Cette conférence affiche complet.</p>
+        } @else {
+          <p class="open-notice">{{ placesRestantes(event) }} places sont encore disponibles.</p>
+        }
+      </aside>
+    </div>
+  } @else {
+    <section class="not-found">
+      <span class="section-kicker">CONFÉRENCE INTROUVABLE</span>
+      <h1>Aucune conférence avec l’identifiant {{ requestedId }}.</h1>
+      <p>Vérifiez l’identifiant ou revenez à la liste des conférences.</p>
+      <a class="back-button" routerLink="/list">Voir les conférences</a>
+    </section>
+  }
+</main>

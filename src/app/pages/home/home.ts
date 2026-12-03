@@ -1,39 +1,51 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conferences';
-import { organizers } from '../../data/organizers';
 import { OrganizerList } from '../../components/organizer-list/organizer-list';
 import { ConferenceService } from '../../services/conference-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  standalone:true,
-  imports: [CommonModule, FormsModule, OrganizerList],
+  standalone: true,
+  imports: [FormsModule, OrganizerList, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit {
-  title!: string;
-  listConferences: Conference[] = [];
-  searchTitle: string = '';
+export class Home {
+  readonly listConferences: Conference[];
+  searchTitle = '';
 
-  constructor(private confService: ConferenceService) {
-
+  constructor(private readonly confService: ConferenceService) {
+    this.listConferences = this.confService.list;
   }
 
-  ngOnInit(): void {
-    this.title = 'Liste des Conférences';
-    this.listConferences=this.confService.list;
+  get filteredConferences(): Conference[] {
+    const query = this.searchTitle.trim().toLocaleLowerCase();
+    return this.listConferences.filter((conference) =>
+      conference.title.toLocaleLowerCase().includes(query),
+    );
+  }
 
+  get totalPlacesDisponibles(): number {
+    return this.listConferences.reduce(
+      (total, conference) => total + this.placesRestantes(conference),
+      0,
+    );
+  }
+
+  placesRestantes(conference: Conference): number {
+    return Math.max(0, conference.nbr_Max - conference.nbr_Participation);
+  }
+
+  tauxRemplissage(conference: Conference): number {
+    if (conference.nbr_Max <= 0) return 0;
+    return Math.min(100, Math.round((conference.nbr_Participation / conference.nbr_Max) * 100));
   }
 
   participate(conference: Conference): void {
-    conference.nbr_Participation++;
-  }
-
-  // 👇 Méthode ajoutée pour corriger l'erreur (keyup)
-  change(event: any): void {
-    this.searchTitle = event.target.value;
+    if (conference.nbr_Participation < conference.nbr_Max) {
+      conference.nbr_Participation++;
+    }
   }
 }

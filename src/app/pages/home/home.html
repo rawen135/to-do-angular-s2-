@@ -1,78 +1,78 @@
-<main class="home-content" id="conferences">
-  <section class="conference-section" aria-labelledby="conference-heading">
-    <div class="page-intro">
+<main class="home-content">
+  <section class="conference-hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span></span> ESPRIT · COMMUNAUTÉ &amp; INNOVATION</p>
+        <h1 id="hero-title">Les idées prennent vie <em>ensemble.</em></h1>
+        <p class="hero-description">Des rencontres pour apprendre, partager et faire avancer vos projets avec celles et ceux qui les construisent.</p>
+        <a class="hero-cta" href="#conferences">Explorer les conférences <span aria-hidden="true">↘</span></a>
+        <div class="hero-location"><span class="location-mark">T</span><span>Des événements au cœur de la communauté tech tunisienne</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-core"><span>ÉCHANGER</span><strong>01</strong><span>APPRENDRE</span></div>
+        <div class="visual-note note-top">Idées neuves <span>✳</span></div>
+        <div class="visual-note note-bottom">Rencontres utiles <span>↗</span></div>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="En bref">
+      <div><strong>{{ listConferences.length }}</strong><span>conférences</span></div>
+      <div><strong>{{ totalPlacesDisponibles }}</strong><span>places disponibles</span></div>
+      <div><strong>100%</strong><span>curiosité partagée</span></div>
+    </div>
+  </section>
+
+  <section class="events-section" id="conferences" aria-labelledby="conference-heading">
+    <div class="section-heading">
       <div>
-        <p class="eyebrow">Rencontres & idées</p>
-        <h1 id="conference-heading">{{ title }}</h1>
-        <p class="intro-copy">Découvrez les prochaines rencontres et les équipes qui les organisent.</p>
+        <p class="section-kicker">À L’AFFICHE</p>
+        <h2 id="conference-heading">Les prochaines conférences</h2>
+        <p class="section-subtitle">Choisissez votre prochain temps fort et préparez votre venue.</p>
       </div>
       <label class="search-field">
-        <span>Rechercher une conférence</span>
-        <input
-          type="search"
-          name="title"
-          class="form-control"
-          placeholder="Ex. Angular"
-          [(ngModel)]="searchTitle"
-        />
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span class="visually-hidden">Rechercher une conférence</span>
+        <input type="search" name="title" placeholder="Rechercher un sujet…" [(ngModel)]="searchTitle" />
+        <kbd>/</kbd>
       </label>
     </div>
 
-    <div class="conference-table-wrap">
-      <table class="table conference-table">
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Conférence</th>
-            <th scope="col">Date</th>
-            <th scope="col">Adresse</th>
-            <th scope="col">Places disponibles</th>
-            <th scope="col">Participation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!--boucle For-->
-          @for (conference of listConferences; track conference.id) {
-            @if (conference.title.toLowerCase().includes(searchTitle.trim().toLowerCase())) {
-              <tr class="conference-row">
-                <td class="conference-id">{{ conference.id }}</td>
-                <td class="conference-title">{{ conference.title | uppercase }}</td>
-                <td>{{ conference.date }}</td>
-                <td>{{ conference.address }}</td>
-                <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
-                <td>
-                  <!--2-Property Binding: [Property]="variable"-->
-                  <!--3-Event Binding: (event)=action()-->
-                  <button
-                    class="btn btn-sm btn-success participate-button"
-                    [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
-                    (click)="participate(conference)"
-                  >
-                    Participer
-                  </button>
-                  <span class="full-label" [hidden]="conference.nbr_Max - conference.nbr_Participation > 0">
-                    Complet
-                  </span>
-                </td>
-              </tr>
-              <tr class="organizer-row">
-                <td colspan="6">
-                  <div class="organizer-summary">
-                    <span class="summary-label">Organisée par :</span>
-                    <div class="organizer-names">
-                      @for (organizer of conference.organizers; track organizer.id) {
-                        <span class="organizer-name">{{ organizer.name }}</span>
-                      } @empty {
-                        <span class="no-organizer">Aucun organisateur</span>
-                      }
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            }
-          }
-        </tbody>
-      </table>
+    <div class="results-line"><span>{{ filteredConferences.length }} événement{{ filteredConferences.length > 1 ? 's' : '' }}</span><span class="results-dot"></span><span>Programme 2026</span></div>
+
+    <div class="event-grid">
+      @for (conference of filteredConferences; track conference.id) {
+        <article class="event-card">
+          <div class="event-cover" [class.event-cover-alt]="conference.id % 2 === 0">
+            <span class="cover-tag">{{ conference.format }} <span aria-hidden="true">·</span> CONFÉRENCE</span>
+            <span class="cover-index">0{{ conference.id }}</span>
+            <span class="cover-orb"></span><span class="cover-orb cover-orb-small"></span>
+            <span class="cover-caption">COMMUNAUTÉ<br />&amp; TECHNOLOGIE</span>
+          </div>
+          <div class="event-content">
+            <div class="event-topline"><span class="event-date">{{ conference.date }}</span><span class="event-language">{{ conference.language }}</span></div>
+            <h3>{{ conference.title }}</h3>
+            <p class="event-description">{{ conference.description }}</p>
+            <div class="topic-list">
+              @for (topic of conference.topics.slice(0, 3); track topic) { <span>{{ topic }}</span> }
+            </div>
+            <div class="event-venue"><span aria-hidden="true">⌖</span><span>{{ conference.address }}</span></div>
+            <div class="seat-status">
+              <div class="seat-copy"><span>Disponibilité</span><strong>{{ placesRestantes(conference) }} place{{ placesRestantes(conference) > 1 ? 's' : '' }}</strong></div>
+              <div class="seat-track" role="progressbar" [attr.aria-valuenow]="tauxRemplissage(conference)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="tauxRemplissage(conference) + '% de la capacité réservée'"><span [style.width.%]="tauxRemplissage(conference)"></span></div>
+            </div>
+            <div class="event-actions">
+              <a class="details-button" [routerLink]="['/conference', conference.id]">Découvrir la fiche <span aria-hidden="true">→</span></a>
+              @if (placesRestantes(conference) > 0) {
+                <button class="participate-button" type="button" (click)="participate(conference)">Participer</button>
+              } @else {
+                <span class="full-label">Complet</span>
+              }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state"><span>⌕</span><h3>Aucun résultat</h3><p>Essayez un autre mot-clé pour trouver une conférence.</p></div>
+      }
     </div>
   </section>
 

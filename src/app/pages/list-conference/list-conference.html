@@ -1,1 +1,39 @@
-<p>list-conference works!</p>
+<main class="conference-list-page">
+  <section class="list-intro">
+    <span class="eyebrow">RENCONTRES &amp; APPRENTISSAGE</span>
+    <h1>Les conférences à venir</h1>
+    <p>Découvrez les sujets, le programme et les informations pratiques de chaque rencontre.</p>
+  </section>
+
+  <section class="conference-grid" aria-label="Liste des conférences">
+    @for (conference of conferences; track conference.id) {
+      <article class="conference-card">
+        <div class="card-topline">
+          <span class="format-label">{{ conference.format }}</span>
+          <span class="conference-id">N° {{ conference.id }}</span>
+        </div>
+        <h2>{{ conference.title }}</h2>
+        <p class="conference-summary">{{ conference.description }}</p>
+
+        <div class="card-facts">
+          <p><span>Date</span><strong>{{ conference.date }}</strong></p>
+          <p><span>Lieu</span><strong>{{ conference.address }}</strong></p>
+          <p><span>Places disponibles</span><strong>{{ placesRestantes(conference) }} / {{ conference.nbr_Max }}</strong></p>
+        </div>
+
+        <div class="card-bottom">
+          @if (placesRestantes(conference) > 0) {
+            <span class="availability">Inscriptions ouvertes</span>
+          } @else {
+            <span class="availability full">Complet</span>
+          }
+          <a class="details-link" [routerLink]="['/conference', conference.id]" [attr.aria-label]="'Voir les détails de ' + conference.title">
+            Découvrir la conférence <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty-state">Aucune conférence n’est programmée pour le moment.</p>
+    }
+  </section>
+</main>

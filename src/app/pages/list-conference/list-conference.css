@@ -1,0 +1,35 @@
+:host { display: block; }
+
+.conference-list-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+  color: #172b3d;
+}
+
+.list-intro { max-width: 700px; margin-bottom: 36px; }
+.eyebrow { color: #087e78; font-size: .76rem; font-weight: 800; letter-spacing: .14em; }
+.list-intro h1 { margin: 12px 0; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 750; letter-spacing: -.04em; }
+.list-intro p { color: #617487; font-size: 1.08rem; line-height: 1.7; }
+.conference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+.conference-card { display: flex; flex-direction: column; min-height: 100%; padding: 26px; border: 1px solid #dce7eb; border-radius: 18px; background: #fff; box-shadow: 0 12px 34px #18354a0d; }
+.card-topline, .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.format-label { padding: 6px 10px; border-radius: 999px; background: #e8f6f3; color: #087e78; font-size: .78rem; font-weight: 700; }
+.conference-id { color: #8191a0; font-size: .82rem; }
+.conference-card h2 { margin: 20px 0 10px; color: #16324a; font-size: 1.35rem; line-height: 1.35; }
+.conference-summary { display: -webkit-box; overflow: hidden; min-height: 5.2em; color: #617487; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.card-facts { margin: 18px 0; padding: 14px 0; border-top: 1px solid #edf1f3; border-bottom: 1px solid #edf1f3; }
+.card-facts p { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0; font-size: .9rem; }
+.card-facts span { color: #718292; }
+.card-facts strong { color: #243d52; text-align: right; font-weight: 650; }
+.availability { color: #087e78; font-size: .82rem; font-weight: 700; }
+.availability.full { color: #aa4b39; }
+.details-link { color: #075f68; font-weight: 750; text-decoration: none; }
+.details-link:hover { text-decoration: underline; }
+.empty-state { padding: 28px; color: #617487; }
+
+@media (max-width: 540px) {
+  .conference-list-page { padding: 42px 16px 56px; }
+  .conference-card { padding: 21px; }
+  .card-bottom { align-items: flex-start; flex-direction: column; }
+}
